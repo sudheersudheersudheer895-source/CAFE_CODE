@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priya's Cafe – Professional POS Terminal</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0908;
+            --surface: #14100e;
+            --surface-hover: #1c1714;
+            --primary: #c69b7b;
+            --primary-light: #dcc0aa;
+            --primary-dark: #a47654;
+            --accent: #e6ccb2;
+            --border: #231b17;
+            --border-focus: #3d2f28;
+            --text-main: #f4efe9;
+            --text-muted: #8e8076;
+            --success: #38b000;
+            --success-bg: rgba(56, 176, 0, 0.1);
+            --error: #d90429;
+            --error-bg: rgba(217, 4, 41, 0.1);
+            --header-gradient: linear-gradient(135deg, #1f1814 0%, #0c0908 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+            --font-display: 'Outfit', sans-serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ── Modern Premium Header ── */
+        header {
+            background: var(--header-gradient);
+            border: 1px solid var(--border);
+            padding: 24px 32px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title-area h1 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .header-title-area h1 span {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-dashboard {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-dashboard:hover {
+            background: var(--surface-hover);
+            border-color: var(--primary);
+            color: var(--text-main);
+            transform: translateY(-1px);
+        }
+
+        /* ── Grid Layout ── */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Card Styling ── */
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h2 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ── Menu Grid ── */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+        }
+
+        .menu-item-card {
+            background: linear-gradient(145deg, #181311 0%, #120e0c 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 125px;
+        }
+
+        .menu-item-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .menu-item-card:hover {
+            border-color: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-item-card:hover::before {
+            opacity: 1;
+        }
+
+        .item-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Cart Table ── */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .order-table th, .order-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .order-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .order-table td {
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        .order-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .cart-item-desc {
+            font-weight: 500;
+        }
+
+        .cart-item-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-delete:hover {
+            color: var(--error);
+            background-color: var(--error-bg);
+        }
+
+        /* ── Button Styles ── */
+        .btn-block {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary-action {
+            background-color: var(--primary);
+            color: #120e0c;
+        }
+
+        .btn-primary-action:hover {
+            background-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(198, 155, 123, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary-action:active {
+            transform: translateY(0);
+        }
+
+        /* ── Swiggy / POS Modal Popup ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 460px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        .modal-title {
+            margin-top: 0;
+            color: var(--text-main);
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .options-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .custom-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .custom-option:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-focus);
+        }
+
+        .custom-option input {
+            margin-right: 12px;
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .option-price {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .qty-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-input-wrapper input {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 80px;
+            text-align: center;
+        }
+
+        .qty-input-wrapper input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: #120e0c;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            background-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(198, 155, 123, 0.2);
+        }
+
+        /* ── Receipt Card ── */
+        .receipt-action-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-print-receipt {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-print-receipt:hover {
+            background-color: var(--surface-hover);
+            border-color: var(--text-muted);
+        }
+
+        .btn-finish-receipt {
+            background-color: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-finish-receipt:hover {
+            opacity: 0.9;
+        }
+
+        .receipt {
+            font-family: 'Courier New', Courier, monospace;
+            background: #ffffff;
+            color: #111111;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 16px;
+            white-space: pre-wrap;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* ── Toast Alerts ── */
+        .alert {
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1100;
+            display: none;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success);
+            color: #c2f970;
+        }
+
+        .alert-warning {
+            background-color: var(--error-bg);
+            border: 1px solid var(--error);
+            color: #ff8585;
+        }
+
+        #backendStatus {
+            font-size: 0.8rem;
+            margin-top: 12px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* ── Payment Method Selector ── */
+        .payment-method-selector {
+            margin: 20px 0;
+            padding: 16px;
+            background: #100c0a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .payment-selector-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .payment-chip {
+            padding: 12px 8px;
+            background: #181311;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .payment-chip:hover {
+            border-color: var(--primary-dark);
+            color: var(--text-main);
+            background: var(--surface-hover);
+        }
+
+        .payment-chip.active {
+            background: rgba(198, 155, 123, 0.12);
+            border-color: var(--primary);
+            color: var(--primary-light);
+            box-shadow: 0 0 12px rgba(198, 155, 123, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-title-area">
+            <h1>Priya's <span>Cafe</span></h1>
+            <p class="subtitle">Premium POS Terminal</p>
+        </div>
+        <div class="header-actions">
+            <a href="/orders" target="_blank" class="btn-dashboard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Orders Dashboard
+            </a>
+        </div>
+    </header>
+
+    <div id="alertBox" class="alert"></div>
+
+    <div class="grid">
+        <!-- Menu Panel -->
+        <div class="card">
+            <h2>Select Menu Item</h2>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <!-- Cart Panel -->
+        <div>
+            <div class="card" style="margin-bottom: 24px;">
+                <h2>Current Order Cart</h2>
+                <table class="order-table" id="cartTable">
+                    <thead>
+                        <tr>
+                            <th>Item Details</th>
+                            <th style="width: 60px; text-align: center;">Qty</th>
+                            <th style="width: 100px; text-align: right;">Total</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartBody">
+                        <tr>
+                            <td colspan="4" style="text-align:center; color: var(--text-muted); padding: 40px 0;">
+                                Cart is empty. Select menu items to begin.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="payment-method-selector">
+                    <div class="payment-selector-title">Payment Method</div>
+                    <div class="payment-options-grid">
+                        <button type="button" class="payment-chip active" data-method="Cash" onclick="selectPaymentMethod('Cash')">💵 Cash</button>
+                        <button type="button" class="payment-chip" data-method="Card" onclick="selectPaymentMethod('Card')">💳 Card</button>
+                        <button type="button" class="payment-chip" data-method="UPI" onclick="selectPaymentMethod('UPI')">📱 UPI</button>
+                    </div>
+                </div>
+                <button type="button" class="btn-block btn-primary-action" onclick="generateFinalBill()">
+                    Generate Final Bill
+                </button>
+            </div>
+
+            <!-- Receipt Preview -->
+            <div class="card" id="receiptCard" style="display: none;">
+                <h2>Receipt Preview</h2>
+                <div class="receipt" id="receiptOutput"></div>
+                <div class="receipt-action-group">
+                    <button type="button" class="btn-block btn-print-receipt" onclick="window.print()">
+                        Print Receipt
+                    </button>
+                    <button type="button" id="finishOrderBtn" class="btn-block btn-finish-receipt" onclick="finishOrder()">
+                        Finish &amp; Save
+                    </button>
+                </div>
+                <div id="backendStatus"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Customization Modal -->
+<div class="modal-overlay" id="customizationModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3 class="modal-title" id="modalItemTitle">Customize Item</h3>
+        
+        <div class="option-group">
+            <div class="option-title">Choose Size</div>
+            <div class="options-flex" id="sizeOptionsContainer"></div>
+        </div>
+
+        <div class="option-group">
+            <div class="option-title">Choose Add-on</div>
+            <div class="options-flex" id="addonOptionsContainer"></div>
+        </div>
+
+        <div class="option-group">
+            <div class="option-title">Quantity</div>
+            <div class="qty-input-wrapper">
+                <input type="number" id="modalQuantityInput" value="1" min="1">
+            </div>
+        </div>
+
+        <button class="modal-btn" onclick="addCustomizedItemToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<script>
+    const menu = {
+        "Mocha": 150, "Tea": 100, "Green Tea": 120, 
+        "Cold Coffee": 130, "Latte": 140, "Cappuccino": 160, "Espresso": 170
+    };
+
+    const sizes = {
+        "Small": { label: "240 ml", price: 0 },
+        "Medium": { label: "320 ml", price: 40 },
+        "Large": { label: "360 ml", price: 60 }
+    };
+
+    const addons = {
+        "None": 0,
+        "Biscuit": 20,
+        "Cookies": 30
+    };
+
+    let currentOrderList = [];
+    let activeModalItem = "";
+    let pendingOrderPayload = null;
+    let selectedPaymentMethod = "Cash";
+
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        document.querySelectorAll(".payment-chip").forEach(btn => {
+            if (btn.getAttribute("data-method") === method) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    }
+
+    window.onload = function() {
+        renderMenuGrid();
+    };
+
+    function renderMenuGrid() {
+        const grid = document.getElementById("menuGrid");
+        grid.innerHTML = "";
+        Object.keys(menu).forEach(item => {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "menu-item-card";
+            itemDiv.innerHTML = `
+                <div class="item-name">${item}</div>
+                <div class="item-price">Rs ${menu[item]}</div>
+            `;
+            itemDiv.onclick = function() {
+                openCustomizationModal(item);
+            };
+            grid.appendChild(itemDiv);
+        });
+    }
+
+    function openCustomizationModal(itemName) {
+        activeModalItem = itemName;
+        document.getElementById("modalItemTitle").textContent = `Customize ${itemName}`;
+        document.getElementById("modalQuantityInput").value = "1";
+
+        const sizeContainer = document.getElementById("sizeOptionsContainer");
+        sizeContainer.innerHTML = "";
+        Object.keys(sizes).forEach((sizeKey, idx) => {
+            const sizeObj = sizes[sizeKey];
+            const priceTag = sizeObj.price > 0 ? `+Rs ${sizeObj.price}` : 'No extra cost';
+            sizeContainer.innerHTML += `
+                <label class="custom-option">
+                    <div class="option-left">
+                        <input type="radio" name="modalSize" value="${sizeKey}" ${idx === 0 ? 'checked' : ''}>
+                        <span>${sizeKey} (${sizeObj.label})</span>
+                    </div>
+                    <div class="option-price">${priceTag}</div>
+                </label>
+            `;
+        });
+
+        const addonContainer = document.getElementById("addonOptionsContainer");
+        addonContainer.innerHTML = "";
+        Object.keys(addons).forEach((addonKey, idx) => {
+            const addonPrice = addons[addonKey];
+            const priceTag = addonPrice > 0 ? `+Rs ${addonPrice}` : 'Free';
+            addonContainer.innerHTML += `
+                <label class="custom-option">
+                    <div class="option-left">
+                        <input type="radio" name="modalAddon" value="${addonKey}" ${idx === 0 ? 'checked' : ''}>
+                        <span>${addonKey}</span>
+                    </div>
+                    <div class="option-price">${priceTag}</div>
+                </label>
+            `;
+        });
+
+        document.getElementById("customizationModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("customizationModal").style.display = "none";
+    }
+
+    function addCustomizedItemToCart() {
+        const selectedSize = document.querySelector('input[name="modalSize"]:checked').value;
+        const selectedAddon = document.querySelector('input[name="modalAddon"]:checked').value;
+        const qty = parseInt(document.getElementById("modalQuantityInput").value) || 1;
+
+        const basePrice = menu[activeModalItem];
+        const sizePrice = sizes[selectedSize].price;
+        const addonPrice = addons[selectedAddon];
+        const totalPrice = (basePrice + sizePrice + addonPrice) * qty;
+
+        currentOrderList.push({
+            name: activeModalItem,
+            size: selectedSize,
+            addon: selectedAddon,
+            qty: qty,
+            price: totalPrice
+        });
+
+        closeModal();
+        renderCart();
+        showAlert(`✅ Added ${activeModalItem} to cart!`);
+    }
+
+    function renderCart() {
+        const cartBody = document.getElementById("cartBody");
+        cartBody.innerHTML = "";
+
+        if (currentOrderList.length === 0) {
+            cartBody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center; color: var(--text-muted); padding: 40px 0;">
+                        Cart is empty. Select menu items to begin.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        currentOrderList.forEach((item, idx) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>
+                    <div class="cart-item-desc">${item.name} (${item.size})</div>
+                    <div class="cart-item-meta">Add-on: ${item.addon}</div>
+                </td>
+                <td style="text-align: center; font-weight: 600;">${item.qty}</td>
+                <td style="text-align: right; font-weight: 700; color: var(--primary);">Rs ${item.price}</td>
+                <td style="text-align: center;">
+                    <button class="btn-delete" onclick="removeFromCart(${idx})" title="Remove item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    </button>
+                </td>
+            `;
+            cartBody.appendChild(row);
+        });
+    }
+
+    function removeFromCart(index) {
+        currentOrderList.splice(index, 1);
+        renderCart();
+        showAlert("🗑️ Item removed from cart.");
+    }
+
+    function generateFinalBill() {
+        if (currentOrderList.length === 0) {
+            showAlert("⚠️ Cart is empty! Please add items first.", true);
+            return;
+        }
+
+        // Generate auto-incrementing Order ID stored in localStorage
+        let orderCounter = parseInt(localStorage.getItem("pcafe_order_counter") || "0") + 1;
+        localStorage.setItem("pcafe_order_counter", orderCounter);
+        const orderId = "PCF-" + String(orderCounter).padStart(4, "0");
+        const billNo = "BILL-" + String(orderCounter).padStart(4, "0");
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+        let subtotal = 0;
+        let itemLines = "";
+
+        currentOrderList.forEach(item => {
+            subtotal += item.price;
+            const addonText = item.addon !== "None" ? ` + ${item.addon}` : "";
+            const lineItem = `${item.name} (${item.size}${addonText}) x${item.qty}`;
+            itemLines += `  ${lineItem.padEnd(28)}Rs ${item.price}\n`;
+        });
+
+        const tax = Math.round(subtotal * 0.05);
+        const grandTotal = subtotal + tax;
+
+        const receipt = `
+  ╔══════════════════════════════════╗
+  ║         PRIYA'S CAFE             ║
+  ║     Delicious Coffee & Bites     ║
+  ╚══════════════════════════════════╝
+
+  Order ID  : ${orderId}
+  Bill No   : ${billNo}
+  Date      : ${dateStr}
+  Time      : ${timeStr}
+  Payment   : ${selectedPaymentMethod}
+
+  ──────────────────────────────────
+  ITEMS ORDERED
+  ──────────────────────────────────
+${itemLines}
+  ──────────────────────────────────
+  Subtotal              Rs ${subtotal}
+  GST (5%)              Rs ${tax}
+  ──────────────────────────────────
+  GRAND TOTAL           Rs ${grandTotal}
+  ──────────────────────────────────
+
+  Thank you for visiting!
+  Please visit again 😊
+        `.trim();
+
+        document.getElementById("receiptOutput").textContent = receipt;
+        document.getElementById("receiptCard").style.display = "block";
+        document.getElementById("receiptCard").scrollIntoView({ behavior: "smooth" });
+
+        // Store payload for backend submission on Finish Order
+        pendingOrderPayload = {
+            payment_method: selectedPaymentMethod,
+            orders: currentOrderList.map(item => ({
+                item: item.name,
+                size: item.size,
+                quantity: item.qty,
+                addon: item.addon,
+                total: item.price
+            }))
+        };
+    }
+
+    async function finishOrder() {
+        const btn = document.getElementById("finishOrderBtn");
+        const statusDiv = document.getElementById("backendStatus");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        statusDiv.style.display = "none";
+
+        try {
+            const res = await fetch("http://127.0.0.1:5000/api/order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(pendingOrderPayload)
+            });
+            const data = await res.json();
+            if (data.status === "success") {
+                statusDiv.style.display = "block";
+                statusDiv.style.color = "#2ec4b6";
+                statusDiv.textContent = `✅ Order #${data.order_id} saved to backend!`;
+                setTimeout(() => resetForNewOrder(), 1200);
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (e) {
+            statusDiv.style.display = "block";
+            statusDiv.style.color = "#e08b52";
+            statusDiv.textContent = `⚠️ Backend offline — order not saved remotely. (${e.message})`;
+            setTimeout(() => resetForNewOrder(), 2000);
+        }
+    }
+
+    function resetForNewOrder() {
+        currentOrderList = [];
+        pendingOrderPayload = null;
+        selectedPaymentMethod = "Cash";
+        document.querySelectorAll(".payment-chip").forEach(btn => {
+            if (btn.getAttribute("data-method") === "Cash") {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+        renderCart();
+        document.getElementById("receiptCard").style.display = "none";
+        document.getElementById("receiptOutput").textContent = "";
+        document.getElementById("finishOrderBtn").disabled = false;
+        document.getElementById("finishOrderBtn").textContent = "Finish & Save";
+        document.getElementById("backendStatus").style.display = "none";
+        showAlert("🆕 Ready for next order!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showAlert(message, isWarning = false) {
+        const box = document.getElementById("alertBox");
+        box.textContent = message;
+        box.style.display = "block";
+        box.className = `alert ${isWarning ? 'alert-warning' : 'alert-success'}`;
+        clearTimeout(box._timer);
+        box._timer = setTimeout(() => { box.style.display = "none"; }, 3000);
+    }
+</script>
+</body>
+</html>
